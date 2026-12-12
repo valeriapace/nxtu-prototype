@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
-import { HandshakeIcon, HomeIcon, HubIcon, InboxIcon, PersonIcon, PeopleIcon, TentIcon, TrophyIcon } from './icons.tsx'
-export type Screen = 'home' | 'hub' | 'inbox' | 'search' | 'groups' | 'group' | 'calendar' | 'admin' | 'achievements' | 'refer' | 'items' | 'itemLedger' | 'recruitCandidates' | 'recruitReferrals' | 'welcome' | 'wizard' | 'settings' | 'orders' | 'basecamp'
+import { HandshakeIcon, HomeIcon, HubIcon, InboxIcon, PersonIcon, PeopleIcon, TargetIcon, TentIcon, TrophyIcon } from './icons.tsx'
+export type Screen = 'home' | 'hub' | 'inbox' | 'search' | 'groups' | 'group' | 'calendar' | 'admin' | 'achievements' | 'refer' | 'items' | 'itemLedger' | 'recruitCandidates' | 'recruitReferrals' | 'welcome' | 'wizard' | 'settings' | 'orders' | 'basecamp' | 'fit'
 const tabs: { id: Screen; label: string; Icon: typeof HomeIcon }[] = [{ id: 'home', label: 'Feed', Icon: HomeIcon }, { id: 'hub', label: 'Hub', Icon: HubIcon }, { id: 'inbox', label: 'Inbox', Icon: InboxIcon }]
 
 /** Phone bottom bar: Feed, Hub, Inbox. */
@@ -53,6 +53,7 @@ export function SideNav({ detailActive, peopleActive, screen, onNavigate, onPeop
     <section aria-label="Community" className="rail-section">
       <h2 className="rail-section-label">Community</h2>
       <NavRow icon={<TentIcon size={18} />} label="Basecamp" active={screen === 'basecamp' && !detailActive} onClick={() => onNavigate('basecamp')} />
+      <NavRow icon={<TargetIcon size={18} />} label="Your fit" active={screen === 'fit' && !detailActive} onClick={() => onNavigate('fit')} />
       <NavRow icon={<PersonIcon size={18} />} label="People" active={peopleActive} onClick={onPeople} />
       <NavRow icon={<PeopleIcon size={18} />} label="Groups"
         active={(screen === 'groups' || screen === 'group') && !detailActive} onClick={() => onNavigate('groups')} />

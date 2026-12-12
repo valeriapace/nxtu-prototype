@@ -19,6 +19,19 @@
 - December 11: Vale re-ran the acceptance checks (same results, all 192 axe runs). Desktop onboarding designed (7 boards) with a fix prompt ready to run. See Design and QA follow-up.
 - GitHub Pages deployed commit `bbf4460`. [Live NXTU prototype](https://thegitmario.github.io/nxtu-prototype/) · [Deployment run](https://github.com/TheGitMario/nxtu-prototype/actions/runs/48309252472)
 
+## Talent journey, step 1 of 6: Your fit (December 12, 2026, branch `talent-journey`, on top of `basecamp-welcome-crew`)
+
+Why: recruiting turns candidates down mostly for seniority or technical level, and only about 2 CVs go out per vacancy against a target of 3 or more. Vale asked how an X-Teamer can grow their skills toward roles and clients. The six proposals (Your fit, peer practice before a CV goes out, honest candidate status, versioned role briefs, a Crew contact for candidates, dealbreakers up front) are built one at a time, each tested before the next.
+
+- **Your fit** at `/fit`, from the desktop sidebar (Community) and the account menu (not for newcomers). Open roles ranked by fit for the signed-in X-Teamer.
+- **Fit rule** (`src/services/openRoles.ts`): must-haves weigh 80, nice-to-haves 20. A skill counts if it is in Helps with or in the role title ("Senior React Native Developer" has React Native), with a few aliases (Postgres = PostgreSQL). Bands: all must-haves = Strong fit, one missing = Close, more = Stretch; a step up in seniority lowers the band by one. Roles below your level go last.
+- **Close the gap**, for up to two missing must-haves: "Learn it in X-Academy" (opens the X-Academy Space, demo), "Ask <name>" (the profile of someone whose Helps with has it, Welcome Crew first) and "I already know it" (adds it to Helps with on your card, up to 12, and the match updates).
+- **I'm interested** tells recruiting (simulated) so more X-Teamers are ready per vacancy. Nothing goes to a client. Matches are only shown to you.
+- **Shared demo roles:** four fictional roles on Lumen Bank, Orbit Studios and Northwind Health (which can't be named, so it shows as "A client"). Refer someone now lists the same roles.
+- Files: `src/services/openRoles.ts`, `src/components/YourFit.tsx`, `App.tsx`, `Navigation.tsx`, `AccountMenu.tsx`, `TopBar.tsx`, `Recruiting.tsx`, `icons.tsx` (target), `routes.ts`, `index.css`, `tests/your-fit.test.ts`.
+- Checks run: `tsc -b`, `npm test` (216 pass, 5 new), `npm run lint` (same 28 warnings as `main`), `npm run build`, screenshots at 1440px and 390px as Member.
+- Open: who sees the interest list on the recruiting side, and whether X-Academy courses map to skills for real.
+
 ## Basecamp and the Welcome Crew (December 12, 2026, branch `basecamp-welcome-crew`, proposal waiting for Mario's review)
 
 Proposed by Vale. Basecamp is where a newcomer lands before heading out to explore, in the X-Team adventure tone that goes with Outposts. The Welcome Crew grows the Settings buddy opt-in (SPECS: "Buddy … Wizard alignment TBD") into something newcomers can use. Not on `main` until Mario approves.

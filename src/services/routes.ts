@@ -4,7 +4,7 @@ const screenPaths = {
   home: '/feed', hub: '/spaces', inbox: '/inbox', search: '/search',
   groups: '/groups', group: '/groups', calendar: '/calendar', admin: '/admin', achievements: '/achievements', refer: '/refer', items: '/items', itemLedger: '/items/ledger',
   recruitCandidates: '/recruiting/candidates', recruitReferrals: '/recruiting/referrals',
-  welcome: '/welcome', wizard: '/welcome/newcomers', settings: '/settings', orders: '/orders', basecamp: '/basecamp',
+  welcome: '/welcome', wizard: '/welcome/newcomers', settings: '/settings', orders: '/orders', basecamp: '/basecamp', fit: '/fit',
 } satisfies Record<Screen, string>
 
 export type AppRoute =

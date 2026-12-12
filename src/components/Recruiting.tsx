@@ -1,3 +1,4 @@
+import { openRoles } from '../services/openRoles.ts'
 import { useState } from 'react'
 import type { Person } from '../types'
 import { candidateStages, referralStages, recruitingCandidates, referralsFor,
@@ -12,7 +13,7 @@ import { StaffTable, StaffRow } from './StaffTable'
 
 type Input<T extends (...args: never[]) => unknown> = Parameters<T>[2]
 const date = (at: string) => new Intl.DateTimeFormat('en',{month:'short',day:'numeric',year:'numeric'}).format(new Date(at))
-const demoRoles = [['Senior React Native Engineer','Full time · LATAM time zones'],['Python Data Engineer','Full time · Any time zone'],['Node.js Engineer','Contract · Europe overlap']]
+const demoRoles = openRoles.map(role => [role.title, `${role.engagement} · ${role.timeZones}`] as const)
 const stageCopy: Record<ReferralStage,string> = {
   Sent:'Recruiting has your referral.', Talking:'Recruiting is in touch.', Interviewing:'They’re meeting the team.', Hired:'They’re joining X-Team.', 'Not this time':'This application has closed.',
 }

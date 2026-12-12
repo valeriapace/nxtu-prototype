@@ -39,6 +39,7 @@ export const SlackIcon = ({size,...rest}:IconProps) => <svg {...base(size)} {...
 export const PersonIcon = ({size,...rest}:IconProps) => <svg {...base(size)} {...rest}><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
 export const PeopleIcon = ({size,...rest}:IconProps) => <svg {...base(size)} {...rest}><circle cx="9" cy="8" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/></svg>
 export const FlagIcon = ({size,...rest}:IconProps) => <svg {...base(size)} {...rest}><path d="M5 21V4c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg>
+export const TargetIcon = ({size,...rest}:IconProps) => <svg {...base(size)} {...rest}><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
 export const TentIcon = ({size,...rest}:IconProps) => <svg {...base(size)} {...rest}><path d="M3 20 12 4l9 16H3ZM12 20l-3.5-7M12 20l3.5-7"/></svg>
 export const LinkIcon = ({size,...rest}:IconProps) => <svg {...base(size)} {...rest}><path d="m10 13 4-4M8 16l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg>
 

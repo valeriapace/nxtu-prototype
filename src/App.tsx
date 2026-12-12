@@ -56,6 +56,7 @@ import { CandidatePages, Recruiting, Refer, type CandidatePage, type HeadStart }
 import { addCandidate, candidateFor, demoRecruiting, redeemCandidateLink, sendCandidateLink, stageReferral, submitReferral, updateCandidate } from './services/recruiting'
 import { demoClients, type ProfileChoices } from './services/profileStory'
 import Basecamp from './components/Basecamp.tsx'
+import YourFit from './components/YourFit.tsx'
 import { crewMembers, crewSeed, postAsk, seededAsks, takeAsk, type CrewAsk, type CrewRole } from './services/welcomeCrew.ts'
 import { showProfileDetail, ownPrivateDetails, savePersonalEmail, ledgerFor, type ProfileDetailsField } from './services/socialState'
 import YourItems from './components/YourItems'
@@ -164,6 +165,7 @@ export default function App() {
   const [profileChoices, setProfileChoices] = useState<Record<string, ProfileChoices>>({ 'demo-nadia': { showClient: true, clientId: 'riot' } })
   const [clients, setClients] = useState(demoClients)
   const [crewAsks, setCrewAsks] = useState<CrewAsk[]>(seededAsks)
+  const [interestedRoles, setInterestedRoles] = useState<Record<string, string[]>>({})
   const [moreAchievements, setMoreAchievements] = useState<import('./types').Trophy[]>([])
   const [releaseNotices, setReleaseNotices] = useState<import('./types').InboxItem[]>([])
   const [reports, setReports] = useState(initialReports)
@@ -558,7 +560,7 @@ export default function App() {
     pendingRestore.current = { key: locationRef.current.key, top: 0 }
     composerDrafts.current.clear()
     setBannerLikes({})
-    setProfileChoices({ 'demo-nadia': { showClient: true, clientId: 'riot' } }); setClients(demoClients); setCrewAsks(seededAsks)
+    setProfileChoices({ 'demo-nadia': { showClient: true, clientId: 'riot' } }); setClients(demoClients); setCrewAsks(seededAsks); setInterestedRoles({})
     setReports(initialReports()); setReporting(null); setStaffOverrides({}); setHouseOverrides({})
     setWelcomeHistory([defaultWelcome]); setWelcomeRecords(startingWelcome()); setWelcomePreview(null)
     setGreetings({}); setHiredLinks({}); setDeliveryOverrides({}); setShareAnniversary({}); setSeenAnniversary({})
@@ -1180,6 +1182,19 @@ export default function App() {
             onMessageWizard={() => setToast('Message on Slack is simulated in this prototype. Nothing was sent.')}
             crew={crew} inCrew={inCrew} onJoinCrew={() => { changePreference('buddyVolunteer', true); setToast('You joined the Welcome Crew. Newcomers can find you in Basecamp.') }}
             asks={crewAsks} onAsk={sendCrewAsk} onTake={takeCrewAsk} onNotice={setToast} onBack={() => returnTo('/feed')} />}
+          {screen === 'fit' && <YourFit viewer={viewer} profile={profile} people={data.people} profiles={data.profiles} clients={clients} crewUids={crew.map(member => member.uid)}
+            interested={interestedRoles[uid] ?? []} onInterested={id => {
+              const on = (interestedRoles[uid] ?? []).includes(id)
+              setInterestedRoles(rows => ({ ...rows, [uid]: on ? (rows[uid] ?? []).filter(row => row !== id) : [...(rows[uid] ?? []), id] }))
+              setToast(on ? 'Recruiting won’t count you for this role.' : 'Recruiting knows you’re interested (simulated). They’ll reach out before anything goes to the client.')
+            }}
+            onAddSkill={skill => {
+              const current = profile?.helpsWith ?? []
+              if (current.length >= 12) { setToast('Your card holds up to 12 skills. Edit Helps with on your profile.'); return }
+              setProfileChoices(rows => ({ ...rows, [uid]: { ...rows[uid], helpsWith: [...current, skill] } })); setToast(`${skill} added to Helps with on your card.`)
+            }}
+            onLearn={(skill, opener) => { enterSpace('standin-0', opener); setToast(`X-Academy: courses for ${skill} (demo).`) }}
+            onHelper={(person, opener) => openProfile(person, opener)} onBack={() => returnTo('/feed')} />}
           {screen === 'groups' && <GroupsDirectory groups={data.groups} viewer={viewer} onOpen={openGroup} onAction={groupAction} onStart={opener=>setGroupForm({opener})} onBack={()=>navigate('hub')} />}
           {screen === 'group' && activeGroup && <GroupDetail key={`${groupId}-${uid}`} group={activeGroup} viewer={viewer} people={data.people} onBack={()=>navigate('groups')} onAction={(action,target)=>groupAction(activeGroup,action,target)} onEdit={opener=>setGroupForm({id:activeGroup.id,opener})} onNotice={setToast} onCompose={opener=>openFreshComposer(opener, {initialGroupId:activeGroup.id})} events={<EventList {...eventProps} groupCreate={{group:activeGroup,onCreate:addEvent}} events={accessibleEvents.filter(e=>e.groupId===activeGroup.id)} />}>
             <ul className="flex flex-col gap-4" aria-label="Group feed">{groupFeed.map(post=><li key={post.id}><PostCard profiles={data.profiles} itemIcons={Object.fromEntries(data.itemTypes.map(i=>[i.id,i.icon]))} post={post} viewer={viewer} people={data.people} groups={data.groups} balance={balance} canes={canes} itemNames={itemNames} mine={mineFor(post.id)} counts={countsFor(post)} pollVotes={pollVotesFor(post.id)} vote={votes[uid]?.[post.id]??null} social={postSocial(world,social,post,viewer,countsFor(post))} onReaction={toggleReaction} onVote={votePost} onHide={hidePost} onNotice={setToast} onOpenThread={openThread} onSayThanks={openSheet('thanks')} onTakeChallenge={openSheet('challenge')} onAutoAction={autoAction} onRemove={()=>groupAction(activeGroup,'remove_post',post.id)} /></li>)}</ul>{!groupFeed.length&&<p className="rounded-2xl border border-line bg-card p-5 text-sm text-muted">No posts yet. Start the conversation.</p>}
@@ -1286,7 +1301,7 @@ export default function App() {
     {thanksMoment&&<ThanksMoment name={thanksMoment} onClose={()=>setThanksMoment(null)}/>}
     {screen==='home' && !activeSpace && !profilePage && !ordersOpen && !detailStack.length && <MobileComposeKey onCompose={opener => openFreshComposer(opener)} />}
     {toast && <Toast key={toastState.id} message={toast} />}
-    <div ref={bottomRef} className="shell-bottom-slot" hidden={fullWelcome || (!!activeSpace && barsOff) || (screen === 'search' && searchOverlay && !profilePage && !ordersOpen)}><BottomNav unreadCount={unreadCount} screen={ordersOpen ? 'orders' : screen === 'basecamp' ? 'home' : screen === 'achievements' || screen === 'refer' || screen === 'groups' || screen === 'group' || (screen === 'search' && !searchOverlay) ? 'hub' : screen} onNavigate={next => next === 'inbox' ? toggleUtility(next) : navigate(next)} /></div>
+    <div ref={bottomRef} className="shell-bottom-slot" hidden={fullWelcome || (!!activeSpace && barsOff) || (screen === 'search' && searchOverlay && !profilePage && !ordersOpen)}><BottomNav unreadCount={unreadCount} screen={ordersOpen ? 'orders' : screen === 'basecamp' ? 'home' : screen === 'fit' || screen === 'achievements' || screen === 'refer' || screen === 'groups' || screen === 'group' || (screen === 'search' && !searchOverlay) ? 'hub' : screen} onNavigate={next => next === 'inbox' ? toggleUtility(next) : navigate(next)} /></div>
   </div></div>
     {devBar}
   </div></BannerLikes.Provider></ProfileNavigation.Provider></GroupNavigation.Provider></EventNavigation.Provider></BannerNavigation.Provider></AdminNavigation.Provider></RewardNavigation.Provider></ReportNavigation.Provider></EmojiLibraryProvider>
