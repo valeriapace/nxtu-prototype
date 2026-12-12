@@ -96,11 +96,11 @@ export default function TopBar({ draftCount, onDrafts, onVault, onOrders, query,
     {mobileMenu && <ProfileDrawer opener={drawerOpener} onClose={()=>setMobileMenu(false)}><AccountMenu person={person} scheduledCount={scheduledCount} draftCount={draftCount}
       onProfile={()=>{setMobileMenu(false);onProfile(mobileMenuKey.current)}} onOrders={()=>{setMobileMenu(false);onOrders(mobileMenuKey.current)}}
       onScheduled={()=>{setMobileMenu(false);onScheduled(mobileMenuKey.current)}} onDrafts={()=>{setMobileMenu(false);onDrafts(mobileMenuKey.current)}}
-      onSettings={()=>{setMobileMenu(false);onSettings(mobileMenuKey.current)}} onAdmin={()=>{setMobileMenu(false);onNavigate('admin')}} onRecruiting={()=>{setMobileMenu(false);onNavigate('recruitCandidates')}} onWizard={()=>{setMobileMenu(false);onNavigate('wizard')}} onWelcome={()=>{setMobileMenu(false);onWelcome()}} onSignOut={onSignOut} /></ProfileDrawer>}
+      onSettings={()=>{setMobileMenu(false);onSettings(mobileMenuKey.current)}} onAdmin={()=>{setMobileMenu(false);onNavigate('admin')}} onRecruiting={()=>{setMobileMenu(false);onNavigate('recruitCandidates')}} onWizard={()=>{setMobileMenu(false);onNavigate('wizard')}} onWelcome={()=>{setMobileMenu(false);onWelcome()}} onBasecamp={()=>{setMobileMenu(false);onNavigate('basecamp')}} onSignOut={onSignOut} /></ProfileDrawer>}
     {panel === 'menu' && <Panel side="right" title="Your menu"><AccountMenu person={person} scheduledCount={scheduledCount} draftCount={draftCount}
       onProfile={()=>{onPanel(null);onProfile(menuKey.current)}} onOrders={()=>{onPanel(null);onOrders(menuKey.current)}}
       onScheduled={()=>{onPanel(null);onScheduled(menuKey.current)}} onDrafts={()=>{onPanel(null);onDrafts(menuKey.current)}}
-      onSettings={()=>{onPanel(null);onSettings(menuKey.current)}} onAdmin={()=>{onPanel(null);onNavigate('admin')}} onRecruiting={()=>{onPanel(null);onNavigate('recruitCandidates')}} onWizard={()=>{onPanel(null);onNavigate('wizard')}} onWelcome={()=>{onPanel(null);onWelcome()}} onSignOut={onSignOut} /></Panel>}
+      onSettings={()=>{onPanel(null);onSettings(menuKey.current)}} onAdmin={()=>{onPanel(null);onNavigate('admin')}} onRecruiting={()=>{onPanel(null);onNavigate('recruitCandidates')}} onWizard={()=>{onPanel(null);onNavigate('wizard')}} onWelcome={()=>{onPanel(null);onWelcome()}} onBasecamp={()=>{onPanel(null);onNavigate('basecamp')}} onSignOut={onSignOut} /></Panel>}
 
     {panel === 'items' && <Panel side="right" title="Your items">
       <div className="items-heading"><h2>Your items</h2><span>Earned only</span></div>

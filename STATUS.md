@@ -19,6 +19,22 @@
 - December 11: Vale re-ran the acceptance checks (same results, all 192 axe runs). Desktop onboarding designed (7 boards) with a fix prompt ready to run. See Design and QA follow-up.
 - GitHub Pages deployed commit `bbf4460`. [Live NXTU prototype](https://thegitmario.github.io/nxtu-prototype/) · [Deployment run](https://github.com/TheGitMario/nxtu-prototype/actions/runs/48309252472)
 
+## Basecamp and the Welcome Crew (December 12, 2026, branch `basecamp-welcome-crew`, proposal waiting for Mario's review)
+
+Proposed by Vale. Basecamp is where a newcomer lands before heading out to explore, in the X-Team adventure tone that goes with Outposts. The Welcome Crew grows the Settings buddy opt-in (SPECS: "Buddy … Wizard alignment TBD") into something newcomers can use. Not on `main` until Mario approves.
+
+- **Basecamp page** at `/basecamp`: a purple hero, the newcomer's first steps, Your Wizard, the Welcome Crew and "What do you need?". On the phone it is one column (first steps, Wizard, What do you need?, Crew). From 1024px wide the Crew is on the left and the Wizard and asks are on the right.
+- **Ways in:** "Basecamp" in the desktop sidebar under Community, in the account menu (phone and desktop), and a line at the bottom of the Feed's first steps card: "Questions? Your Welcome Crew is in Basecamp".
+- **Welcome Crew:** everyone whose Settings switch is on. Nobody is assigned one to one (Vale): the newcomer picks anyone. Each person is Core team, on a client, or Guide (helps in general). Filter chips: All, Core team, one per client, Guides. A client that can't be named on profiles shows as "a client" ("Other clients" chip). Each card shows role, city, local time, an Awake tag between 8:00 and 20:00 their time, and "Ask me about" (Helps with).
+- **Three ways to reach the Crew:** "Ask me" (a message to that person, simulated Slack), "Quick call" (Huddle now while they're awake, Later today or Tomorrow, simulated), and "What do you need?" (a short ask, up to 280 characters, that the whole Crew sees; the first person who can help takes it, and the newcomer sees "Mateo is on it").
+- **For everyone else:** the same page reads "Where newcomers land", with "Join the Welcome Crew" and the open asks. Only Crew members can take an ask, never their own and never one already taken.
+- **The Wizard stays** the official contact (D48): call, packages and private details. The Crew is peers.
+- **Settings:** "Buddy · Volunteer to be a buddy" became "Welcome Crew · Join the Welcome Crew". Same `buddyVolunteer` preference and seed. People without a seeded role join as a Guide, or as on a client when their profile shows one.
+- **Demo data:** Klara and Amara are core team; Mateo and Lucas are on Lumen Bank; Diego Morales is on Orbit Studios; Beatriz is on Northwind Health (can't be named); Nadia Benali and Samir are guides. Lumen Bank and Orbit Studios are new fictional clients in `demoClients`. One seeded ask from Eugenia. Asks reset with Reset demo.
+- Files: `src/services/welcomeCrew.ts`, `src/components/Basecamp.tsx`, `App.tsx`, `Navigation.tsx`, `AccountMenu.tsx`, `TopBar.tsx`, `Home.tsx`, `NewcomerCard.tsx`, `Settings.tsx`, `icons.tsx` (tent), `routes.ts`, `profileStory.ts`, `index.css`, `tests/welcome-crew.test.ts`.
+- Checks run: `tsc -b`, `npm test` (211 pass, 5 new), `npm run lint` (same 28 warnings as `main`), `npm run build`, and screenshots of the build at 1440px and 390px as Newcomer and Member, including the Quick call sheet. The Chrome browser suite (`tests/browser-*.mjs`) was not run.
+- Open for Mario: the names (Basecamp, Welcome Crew), whether Basecamp stays visible after the first 30 days, who counts as core team, and whether asks should also reach Slack.
+
 ## Favorite Spaces and Feed space fixes (December 11, 2026, branch `favorite-spaces`, waiting for Mario's review)
 
 Proposed by Vale after the Home + Hub design-vs-prototype review. Not on `main` until Mario approves.

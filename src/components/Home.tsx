@@ -23,13 +23,13 @@ interface HomeProps {
   onTakeChallenge(postId: string, opener: HTMLElement | null): void; onAutoAction(postId: string, opener: HTMLElement | null): void
   onReaction(postId: string, key: string): void; onVote(postId: string, option: number): void; onHide(postId: string): void
   onShowIncoming(): void; onToggleNewcomer(): void; onWelcome(): void
-  firstSteps: NewcomerStepState[] | null; onFirstStep(key: string, opener: HTMLElement): void
+  firstSteps: NewcomerStepState[] | null; onFirstStep(key: string, opener: HTMLElement): void; onBasecamp?(): void
   banners: Banner[]; postedTick: number; onCompose(opener: HTMLElement | null): void
 }
 
 /** Home: composer, newcomer card or strip, banner, type filters, then the feed (newest first, always). */
 export default function Home(props: HomeProps) {
-  const { data, viewer, balance, canes, itemNames, hidden, votes, incomingShown, scrollRef, mineFor, countsFor, pollVotesFor, world, social, onOpenThread, onSayThanks, onTakeChallenge, onAutoAction, onReaction, onVote, onHide, onShowIncoming, firstSteps, onFirstStep, banners, postedTick, onCompose } = props
+  const { data, viewer, balance, canes, itemNames, hidden, votes, incomingShown, scrollRef, mineFor, countsFor, pollVotesFor, world, social, onOpenThread, onSayThanks, onTakeChallenge, onAutoAction, onReaction, onVote, onHide, onShowIncoming, firstSteps, onFirstStep, onBasecamp, banners, postedTick, onCompose } = props
   const active = props.active !== false
   const heading = useRef<HTMLHeadingElement>(null)
   const feed = useRef<HTMLDivElement>(null)
@@ -104,7 +104,7 @@ export default function Home(props: HomeProps) {
       <button type="button" aria-label="Write a post" onClick={event => onCompose(event.currentTarget)} className="composer-prompt min-w-0 flex-1 bg-page px-3 py-3 text-left text-sm text-muted">What’s on your mind?</button>
       <button type="button" onClick={event => onCompose(event.currentTarget)} className="primary-button shrink-0 px-4 py-3 text-sm font-semibold">+ Post</button>
     </section>
-    {firstSteps && <NewcomerCard steps={firstSteps} onStep={onFirstStep} />}
+    {firstSteps && <NewcomerCard steps={firstSteps} onStep={onFirstStep} onBasecamp={onBasecamp} />}
     <BannerStrip editing={!!props.bannerEditor} posts={everything} events={data.upNext} banners={banners} isAdmin={isAdministrator(viewer)} people={data.people} onNotice={setNotice} />
     {props.bannerEditor}
     <div className="feed-filter-block"><div role="group" aria-label="Filter the feed" className="feed-filters no-scrollbar">

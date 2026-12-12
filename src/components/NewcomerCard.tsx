@@ -2,7 +2,7 @@ import { CheckIcon } from './icons.tsx'
 import type { NewcomerStepState } from '../services/onboarding.ts'
 
 /** The newcomer's first steps after onboarding. Only the newcomer sees it, until every step is done. */
-export default function NewcomerCard({ steps, onStep }: { steps: NewcomerStepState[]; onStep(key: string, opener: HTMLElement): void }) {
+export default function NewcomerCard({ steps, onStep, onBasecamp }: { steps: NewcomerStepState[]; onStep(key: string, opener: HTMLElement): void; onBasecamp?(): void }) {
   const done = steps.filter(step => step.done).length
   if (done === steps.length) return null
   const keys: Record<string, { label: string; tone: 'pri' | 'gh' }> = { book: { label: 'Book', tone: 'pri' }, call: { label: 'I’m in', tone: 'gh' }, hello: { label: 'Write', tone: 'gh' } }
@@ -17,5 +17,6 @@ export default function NewcomerCard({ steps, onStep }: { steps: NewcomerStepSta
         {!step.done && keys[step.key] && <button type="button" className={`ob-btn ${keys[step.key].tone} sm`} onClick={event => onStep(step.key, event.currentTarget)}>{keys[step.key].label}</button>}
       </li>)}
     </ul>
+    {onBasecamp && <button type="button" className="first-steps-basecamp" onClick={onBasecamp}>Questions? Your Welcome Crew is in Basecamp ›</button>}
   </section>
 }

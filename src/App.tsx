@@ -55,6 +55,8 @@ import Achievements from './components/Achievements'
 import { CandidatePages, Recruiting, Refer, type CandidatePage, type HeadStart } from './components/Recruiting'
 import { addCandidate, candidateFor, demoRecruiting, redeemCandidateLink, sendCandidateLink, stageReferral, submitReferral, updateCandidate } from './services/recruiting'
 import { demoClients, type ProfileChoices } from './services/profileStory'
+import Basecamp from './components/Basecamp.tsx'
+import { crewMembers, crewSeed, postAsk, seededAsks, takeAsk, type CrewAsk, type CrewRole } from './services/welcomeCrew.ts'
 import { showProfileDetail, ownPrivateDetails, savePersonalEmail, ledgerFor, type ProfileDetailsField } from './services/socialState'
 import YourItems from './components/YourItems'
 import { settleSeasonItems, itemEnded } from './services/releaseItems'
@@ -161,6 +163,7 @@ export default function App() {
   const [expiredCandidateLink, setExpiredCandidateLink] = useState(false)
   const [profileChoices, setProfileChoices] = useState<Record<string, ProfileChoices>>({ 'demo-nadia': { showClient: true, clientId: 'riot' } })
   const [clients, setClients] = useState(demoClients)
+  const [crewAsks, setCrewAsks] = useState<CrewAsk[]>(seededAsks)
   const [moreAchievements, setMoreAchievements] = useState<import('./types').Trophy[]>([])
   const [releaseNotices, setReleaseNotices] = useState<import('./types').InboxItem[]>([])
   const [reports, setReports] = useState(initialReports)
@@ -555,7 +558,7 @@ export default function App() {
     pendingRestore.current = { key: locationRef.current.key, top: 0 }
     composerDrafts.current.clear()
     setBannerLikes({})
-    setProfileChoices({ 'demo-nadia': { showClient: true, clientId: 'riot' } }); setClients(demoClients)
+    setProfileChoices({ 'demo-nadia': { showClient: true, clientId: 'riot' } }); setClients(demoClients); setCrewAsks(seededAsks)
     setReports(initialReports()); setReporting(null); setStaffOverrides({}); setHouseOverrides({})
     setWelcomeHistory([defaultWelcome]); setWelcomeRecords(startingWelcome()); setWelcomePreview(null)
     setGreetings({}); setHiredLinks({}); setDeliveryOverrides({}); setShareAnniversary({}); setSeenAnniversary({})
@@ -1019,6 +1022,23 @@ export default function App() {
     hello: social.posts.some(post => post.authorUid === uid && !post.auto) || social.replies.some(reply => reply.authorUid === uid),
   })
   const showFirstSteps = !!viewer.newcomer && firstSteps.some(step => !step.done)
+  // Welcome Crew: whoever has the Settings switch on. Their role comes from the seed, or from the client on their profile, else Guide.
+  const crewRole = (person:string):CrewRole => crewSeed[person] ?? (profileChoices[person]?.showClient ? {kind:'client',clientId:profileChoices[person]?.clientId} : {kind:'guide'})
+  const joinedCrew = (person:string) => !!(preferenceOverrides[person] ?? data.seededPreferences?.[person] ?? data.defaultPreferences).buddyVolunteer
+  const crew = crewMembers(data.people.filter(person => !person.newcomer && person.accountType === 'member').map(person => person.uid), joinedCrew,
+    Object.fromEntries(data.people.map(person => [person.uid, crewRole(person.uid)])), clients, uid)
+  const inCrew = !viewer.newcomer && joinedCrew(uid)
+  const sendCrewAsk = (text:string) => {
+    const result = postAsk(crewAsks, uid, text, new Date(DEMO_NOW).toISOString())
+    if (!result.ok) return result.reason === 'empty' ? 'Write what you need first.' : 'Keep it short: 280 characters or fewer.'
+    setCrewAsks(result.asks); setToast(`Sent to the Welcome Crew (${crew.length} people). You’ll see here who picks it up.`); return null
+  }
+  const takeCrewAsk = (id:string) => {
+    const result = takeAsk(crewAsks, id, uid, inCrew)
+    if (!result.ok) { setToast(result.reason === 'taken' ? 'Someone already took this one.' : result.reason === 'not-crew' ? 'Join the Welcome Crew to pick up asks.' : 'This ask is unavailable.'); return }
+    const from = data.people.find(person => person.uid === crewAsks.find(ask => ask.id === id)?.fromUid)
+    setCrewAsks(result.asks); setToast(`You’re on it. ${from?.displayName.split(' ')[0] ?? 'The newcomer'} sees your name (simulated).`)
+  }
   const firstStep = (key:string, opener:HTMLElement) => {
     if (key === 'book') setFeedBooking(opener)
     else if (key === 'call' && newcomerCall && !going[newcomerCall.id]) toggleEvent(newcomerCall.id)
@@ -1155,6 +1175,11 @@ export default function App() {
               const link = recruiting.links.find(link => link.uid === candidateUid && !link.used && link.expiresAt > Date.now())
               return link ? appPath('/candidate?link=' + encodeURIComponent(link.token),base) : undefined
             }} />}
+          {screen === 'basecamp' && <Basecamp viewer={viewer} people={data.people} profiles={data.profiles} firstSteps={showFirstSteps ? firstSteps : null} onFirstStep={firstStep}
+            wizard={newcomerWizard} wizardProfile={newcomerWizardProfile} wizardBooked={!!savedWelcome?.booking} onBookWizard={opener => setFeedBooking(opener)}
+            onMessageWizard={() => setToast('Message on Slack is simulated in this prototype. Nothing was sent.')}
+            crew={crew} inCrew={inCrew} onJoinCrew={() => { changePreference('buddyVolunteer', true); setToast('You joined the Welcome Crew. Newcomers can find you in Basecamp.') }}
+            asks={crewAsks} onAsk={sendCrewAsk} onTake={takeCrewAsk} onNotice={setToast} onBack={() => returnTo('/feed')} />}
           {screen === 'groups' && <GroupsDirectory groups={data.groups} viewer={viewer} onOpen={openGroup} onAction={groupAction} onStart={opener=>setGroupForm({opener})} onBack={()=>navigate('hub')} />}
           {screen === 'group' && activeGroup && <GroupDetail key={`${groupId}-${uid}`} group={activeGroup} viewer={viewer} people={data.people} onBack={()=>navigate('groups')} onAction={(action,target)=>groupAction(activeGroup,action,target)} onEdit={opener=>setGroupForm({id:activeGroup.id,opener})} onNotice={setToast} onCompose={opener=>openFreshComposer(opener, {initialGroupId:activeGroup.id})} events={<EventList {...eventProps} groupCreate={{group:activeGroup,onCreate:addEvent}} events={accessibleEvents.filter(e=>e.groupId===activeGroup.id)} />}>
             <ul className="flex flex-col gap-4" aria-label="Group feed">{groupFeed.map(post=><li key={post.id}><PostCard profiles={data.profiles} itemIcons={Object.fromEntries(data.itemTypes.map(i=>[i.id,i.icon]))} post={post} viewer={viewer} people={data.people} groups={data.groups} balance={balance} canes={canes} itemNames={itemNames} mine={mineFor(post.id)} counts={countsFor(post)} pollVotes={pollVotesFor(post.id)} vote={votes[uid]?.[post.id]??null} social={postSocial(world,social,post,viewer,countsFor(post))} onReaction={toggleReaction} onVote={votePost} onHide={hidePost} onNotice={setToast} onOpenThread={openThread} onSayThanks={openSheet('thanks')} onTakeChallenge={openSheet('challenge')} onAutoAction={autoAction} onRemove={()=>groupAction(activeGroup,'remove_post',post.id)} /></li>)}</ul>{!groupFeed.length&&<p className="rounded-2xl border border-line bg-card p-5 text-sm text-muted">No posts yet. Start the conversation.</p>}
@@ -1167,7 +1192,7 @@ export default function App() {
             onVote={votePost}
             onHide={postId => setHidden(previous => ({ ...previous, [uid]: [...(previous[uid] ?? []), postId] }))}
             onShowIncoming={showIncoming} onToggleNewcomer={() => setNewcomerOpen(open => !open)} onWelcome={openWelcome}
-            firstSteps={showFirstSteps ? firstSteps : null} onFirstStep={firstStep}
+            firstSteps={showFirstSteps ? firstSteps : null} onFirstStep={firstStep} onBasecamp={() => navigate('basecamp')}
             banners={feedBanners} postedTick={postedTick} bannerEditor={inlineBannerId && isAdministrator(viewer) && feedBanners.some(b=>b.id===inlineBannerId) ? <BannerForm inline key={inlineBannerId} banner={feedBanners.find(b=>b.id===inlineBannerId)!} create={false} opener={null} world={world} state={social} onClose={()=>setInlineBannerId(null)} onSave={banner=>{const error=adminAction({kind:'save_banner',banner,create:false},crypto.randomUUID());if(!error)setInlineBannerId(null);return error}}/> : null} onCompose={opener => { setSheet(null); openFreshComposer(opener) }} /></div>
           <div hidden={screen !== 'hub'}><Hub active={screen === 'hub' && !activeSpace} key={`${uid}-${resetKey}`} data={data} viewer={viewer} state={social} onSpace={enterSpace} onPeople={() => beginSearch('', 'People')} onGroups={() => navigate('groups')} onAchievements={() => navigate('achievements')} onRefer={() => navigate('refer')} onNotice={setToast} onSubmit={sendSpace} favoriteIds={myFavoriteIds} onToggleFavorite={toggleFavoriteSpace} /></div>
           </div>
@@ -1261,7 +1286,7 @@ export default function App() {
     {thanksMoment&&<ThanksMoment name={thanksMoment} onClose={()=>setThanksMoment(null)}/>}
     {screen==='home' && !activeSpace && !profilePage && !ordersOpen && !detailStack.length && <MobileComposeKey onCompose={opener => openFreshComposer(opener)} />}
     {toast && <Toast key={toastState.id} message={toast} />}
-    <div ref={bottomRef} className="shell-bottom-slot" hidden={fullWelcome || (!!activeSpace && barsOff) || (screen === 'search' && searchOverlay && !profilePage && !ordersOpen)}><BottomNav unreadCount={unreadCount} screen={ordersOpen ? 'orders' : screen === 'achievements' || screen === 'refer' || screen === 'groups' || screen === 'group' || (screen === 'search' && !searchOverlay) ? 'hub' : screen} onNavigate={next => next === 'inbox' ? toggleUtility(next) : navigate(next)} /></div>
+    <div ref={bottomRef} className="shell-bottom-slot" hidden={fullWelcome || (!!activeSpace && barsOff) || (screen === 'search' && searchOverlay && !profilePage && !ordersOpen)}><BottomNav unreadCount={unreadCount} screen={ordersOpen ? 'orders' : screen === 'basecamp' ? 'home' : screen === 'achievements' || screen === 'refer' || screen === 'groups' || screen === 'group' || (screen === 'search' && !searchOverlay) ? 'hub' : screen} onNavigate={next => next === 'inbox' ? toggleUtility(next) : navigate(next)} /></div>
   </div></div>
     {devBar}
   </div></BannerLikes.Provider></ProfileNavigation.Provider></GroupNavigation.Provider></EventNavigation.Provider></BannerNavigation.Provider></AdminNavigation.Provider></RewardNavigation.Provider></ReportNavigation.Provider></EmojiLibraryProvider>

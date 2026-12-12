@@ -3,6 +3,8 @@ export interface ProfileChoices { helpsWith?: string[]; into?: string[]; clientI
 export interface ProfileClient { id: string; name: string; allowed: boolean; askedBy?: string; changedAt?: string }
 export const demoClients: ProfileClient[] = [
   { id: 'riot', name: 'Riot Games', allowed: true }, { id: 'northwind', name: 'Northwind Health', allowed: false, askedBy:'demo-nadia' },
+  // Fictional clients for the Welcome Crew in Basecamp.
+  { id: 'lumen', name: 'Lumen Bank', allowed: true }, { id: 'orbit', name: 'Orbit Studios', allowed: true },
 ]
 
 export function clientByline(choice: ProfileChoices | undefined, clients: readonly ProfileClient[]) {

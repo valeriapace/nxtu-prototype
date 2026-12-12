@@ -3597,3 +3597,70 @@ img.ob-photo-upload, .xcard img.ph0, img.xmini-photo { object-fit:cover; }
  .feed-layout:has(> .desktop-sidebar) > main {margin-left:auto}
  .feed-layout:has(> .desktop-sidebar) > .feed-rail:not([hidden]) {margin-right:auto}
 }
+
+/* Basecamp and the Welcome Crew (branch basecamp-welcome-crew) */
+.first-steps-basecamp { display:block; width:100%; margin-top:10px; padding:10px 0 0; border-top:1px solid #26262B; text-align:left; font:700 13px var(--font-body); color:#CDB6FF; }
+.first-steps-basecamp:hover { color:#fff; }
+.basecamp { display:flex; flex-direction:column; gap:18px; padding-bottom:32px; }
+.basecamp-hero { position:relative; border-radius:22px; padding:22px 22px 24px; color:#F3F3F5; overflow:hidden;
+  background:radial-gradient(120% 140% at 100% 0%, #6D24E5 0%, #3A1080 38%, #171719 75%); }
+.basecamp-hero .ob-k { color:#CDB6FF; }
+.basecamp-hero .directory-back { margin-bottom:10px; color:#F3F3F5; }
+.basecamp-title { font:400 40px/1 var(--font-title); text-transform:uppercase; margin-top:6px; }
+.basecamp-lead { margin-top:10px; max-width:56ch; font:500 14.5px/1.55 var(--font-body); color:#DCD3F0; }
+.basecamp-grid { display:flex; flex-direction:column; gap:16px; }
+/* Phone: one column with the Wizard and "What do you need?" before the Crew list. */
+.basecamp-main, .basecamp-side { display:contents; }
+.basecamp-grid .first-steps { order:1; } .basecamp-grid .wizard-box { order:2; } .basecamp-grid .need-box { order:3; } .basecamp-grid .crew { order:4; }
+.basecamp-side .wizard-box { margin-bottom:0; }
+.crew, .need-box { background:var(--color-card); border-radius:20px; box-shadow:inset 0 0 0 1.5px var(--fr-card-ring, var(--color-line)); padding:18px; color:var(--color-ink); }
+.crew .ob-k, .need-box .ob-k { color:var(--color-muted); }
+.crew-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+.crew-title, .need-title { font:400 28px/1 var(--font-title); text-transform:uppercase; margin-top:6px; }
+.crew-joined { font:800 12.5px var(--font-body); color:var(--color-green); }
+.crew-lead, .need-lead { margin-top:8px; font:500 13.5px/1.5 var(--font-body); color:var(--color-muted); }
+.crew-filters { display:flex; gap:8px; overflow-x:auto; margin:14px -18px 0; padding:2px 18px; }
+.crew-filter { flex:none; height:34px; padding:0 14px; border-radius:999px; font:700 13px var(--font-body); color:var(--color-ink); box-shadow:inset 0 0 0 1.5px var(--color-line); }
+.crew-filter.is-active { background:var(--color-ink); color:var(--color-page); box-shadow:none; }
+.crew-list { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:1fr; gap:10px; }
+.crew-card { border-radius:16px; padding:14px; background:var(--color-page); box-shadow:inset 0 0 0 1.5px var(--color-line); display:flex; flex-direction:column; gap:10px; }
+.crew-card-top { display:flex; align-items:flex-start; gap:12px; }
+.crew-photo.person-avatar { border-radius:14px; }
+.crew-card[data-kind='core'] .crew-photo.person-avatar { box-shadow:0 0 0 2px #6D24E5; }
+.crew-card-copy { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.crew-card-copy b { font:800 15px var(--font-body); }
+.crew-card-copy span { font:500 12.5px/1.4 var(--font-body); color:var(--color-muted); }
+.crew-awake { font-style:normal; margin-left:6px; padding:1px 6px; border-radius:6px; font:800 10.5px var(--font-body); color:var(--color-green); background:color-mix(in srgb,var(--color-green) 13%,transparent); }
+.crew-tag { flex:none; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:4px 8px; border-radius:8px; font:700 10.5px/1.3 var(--font-label); letter-spacing:.06em; text-transform:uppercase; }
+.crew-tag-core { background:#6D24E5; color:#fff; }
+.crew-tag-client { background:color-mix(in srgb,#F5C542 22%,transparent); color:var(--color-ink); box-shadow:inset 0 0 0 1px #F5C542; }
+.crew-tag-guide { background:var(--color-line-soft); color:var(--color-ink); }
+.crew-helps { font:500 13px/1.45 var(--font-body); color:var(--color-ink); }
+.crew-helps span { color:var(--color-muted); }
+.crew-card-keys { display:flex; gap:8px; }
+.crew-card-keys > * { flex:1; }
+.crew-empty { margin-top:12px; font:500 13.5px var(--font-body); color:var(--color-muted); }
+.need-text { margin-top:12px; height:96px; border-radius:12px; font:500 14px/1.45 var(--font-body); }
+.need-foot { display:flex; align-items:center; justify-content:space-between; margin-top:10px; font:600 12px var(--font-body); color:var(--color-muted); }
+.need-error { margin-top:8px; font:700 12.5px var(--font-body); color:var(--color-red, #E5484D); }
+.ask-list { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; }
+.ask-row { padding:12px 0; border-top:1px solid var(--color-line); display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.ask-row p { font:500 13.5px/1.5 var(--font-body); }
+.ask-from { display:flex; align-items:center; gap:8px; font:500 12px var(--font-body); color:var(--color-muted); }
+.ask-from b { font:800 13px var(--font-body); color:var(--color-ink); }
+.ask-state { font:700 12px var(--font-body); color:var(--color-muted); }
+.ask-state.is-taken { color:var(--color-green); }
+.contact-sheet { display:flex; flex-direction:column; gap:12px; }
+.contact-lead, .contact-hint { font:500 14px/1.5 var(--font-body); color:var(--color-muted); }
+.contact-hint { font-size:12.5px; }
+.contact-send { align-self:flex-end; }
+.contact-options { display:grid; gap:10px; }
+:root[data-theme='light'] .crew .ob-btn.gh, :root[data-theme='light'] .need-box .ob-btn.gh { background:var(--color-line-soft); color:var(--color-ink); box-shadow:inset 0 0 0 1.5px var(--color-line); }
+:root[data-theme='light'] .contact-sheet .ob-btn.gh { background:var(--color-line-soft); color:var(--color-ink); box-shadow:inset 0 0 0 1.5px var(--color-line); }
+@container app (min-width:1024px) {
+  .basecamp-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; align-items:start; }
+  .basecamp-main, .basecamp-side { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .basecamp-side { position:sticky; top:16px; }
+  .crew-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .basecamp-title { font-size:52px; }
+}
